@@ -18,6 +18,10 @@ jobs:
         with:
           node-version: 18
 
+      - name: Print Node.js version
+        run: node -v
+      
+
       - name: Install Dependencies
         run: npm install
 
