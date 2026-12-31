@@ -1,29 +1,26 @@
-name: Node.js CI Pipeline
+name: Node.js CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 18
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 18
 
-      - name: Print Node.js version
-        run: node -v
-      
-
       - name: Install Dependencies
         run: npm install
+
+      - name: Run Test
+        run: npm test
 
       - name: Run Application
         run: node index.js
